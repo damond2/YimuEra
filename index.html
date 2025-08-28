@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>易木纪元视觉工作室 - 智能视觉解决方案专家</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* 轮播图样式 */
+        .slider {
+            position: relative;
+            width: 100%;
+            height: 600px;
+            overflow: hidden;
+        }
+        
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out;
+        }
+        
+        .slide.active {
+            opacity: 1;
+        }
+        
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.7);
+        }
+        
+        .slide-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            z-index: 2;
+        }
+        
+        .slide-content h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: slideUp 0.8s forwards;
+        }
+        
+        .slide-content p {
+            font-size: 1.5rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: slideUp 0.8s 0.3s forwards;
+        }
+        
+        @keyframes slideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* 工作室介绍区域 */
+        .hero {
+            background: linear-gradient(135deg, #e8f0ff, #f0f5ff, #e6f3ff);
+            color: #2c3e50;
+            padding: 4rem 5%;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(0,123,255,0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(45deg, transparent 48%, rgba(0,123,255,0.05) 50%, transparent 52%),
+                linear-gradient(-45deg, transparent 48%, rgba(0,123,255,0.05) 50%, transparent 52%);
+            background-size: 60px 60px;
+            opacity: 0.5;
+            animation: backgroundMove 20s linear infinite;
+        }
+        
+        @keyframes backgroundMove {
+            from { background-position: 0 0; }
+            to { background-position: 100% 100%; }
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 0;
+            position: relative;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+            color: #34495e;
+            background: rgba(232, 240, 255, 0.7);
+            padding: 1.5rem 3rem;
+            border-radius: 15px;
+            display: inline-block;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border: 1px solid rgba(0,123,255,0.1);
+            transform: translateY(0);
+            transition: all 0.3s ease;
+            width: auto;
+            max-width: 90%;
+        }
+        
+        .hero h1:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            background: rgba(232, 240, 255, 0.9);
+        }
+        
+        .hero h1::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, #a8c0ff, #d5e1f9);
+            transition: width 0.3s ease;
+        }
+        
+        .hero h1:hover::after {
+            width: 120px;
+        }
+        
+        .hero p {
+            font-size: 1.5rem;
+            max-width: 800px;
+            margin: 0;
+            line-height: 1.6;
+            position: relative;
+            color: #5d6d7e;
+            background: rgba(232, 240, 255, 0.7);
+            padding: 1.5rem 2.5rem;
+            border-radius: 15px;
+            display: inline-block;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border: 1px solid rgba(0,123,255,0.1);
+            transform: translateY(0);
+            transition: all 0.3s ease;
+            width: auto;
+            max-width: 90%;
+        }
+        
+        .hero p:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            background: rgba(232, 240, 255, 0.9);
+        }
+        
+        .hero p::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(90deg, #a8c0ff, #d5e1f9);
+            transition: width 0.3s ease;
+        }
+        
+        .hero p:hover::after {
+            width: 100px;
+        }
+        
+        /* 核心技术区域 */
+        .core-tech {
+            padding: 4rem 5%;
+            background: linear-gradient(135deg, #f8fbff, #f0f5ff, #e8f0ff);
+            position: relative;
+            border-bottom: 1px solid rgba(0,123,255,0.1);
+        }
+        
+        .core-tech::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(0,123,255,0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(0,123,255,0.03) 0%, transparent 50%);
+            opacity: 0.8;
+        }
+        
+        .core-tech h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 2.5rem;
+            color: #34495e;
+            position: relative;
+            background: rgba(232, 240, 255, 0.7);
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .tech-grid {
+            display: flex;
+            justify-content: space-between;
+            gap: 2.5rem;
+            position: relative;
+            z-index: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 3rem;
+        }
+        
+        .tech-card {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(0,123,255,0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            min-width: 280px;
+            max-width: 320px;
+            margin: 0 auto;
+        }
+        
+        .tech-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0,123,255,0.05), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .tech-card:hover::before {
+            opacity: 1;
+        }
+        
+        .tech-card ul {
+            list-style: none;
+            padding: 0;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            margin-top: 1.5rem;
+        }
+        
+        .tech-card ul li {
+            margin: 0;
+            padding: 1.2rem;
+            position: relative;
+            color: #5d6d7e;
+            transition: all 0.3s ease;
+            background: rgba(255,255,255,0.5);
+            border-radius: 10px;
+            border: 1px solid rgba(0,123,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 1.1rem;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.03);
+        }
+        
+        .tech-card ul li::before {
+            content: '→';
+            position: absolute;
+            left: 1.2rem;
+            color: #a8c0ff;
+            transition: transform 0.3s ease;
+            font-size: 1.2rem;
+        }
+        
+        .tech-card:hover ul li {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.8);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            padding: 1.2rem 1.5rem;
+        }
+        
+        .tech-card:hover ul li::before {
+            transform: translateX(5px);
+        }
+        
+        .tech-card h3 {
+            color: #34495e;
+            font-size: 1.8rem;
+            margin-bottom: 2.5rem;
+            position: relative;
+            padding-bottom: 1.5rem;
+            width: 100%;
+            text-align: center;
+        }
+        
+        .tech-card h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, #a8c0ff, #d5e1f9);
+            transition: width 0.3s ease;
+        }
+        
+        .tech-card:hover h3::after {
+            width: 120px;
+        }
+        
+        /* 产品展示区样式 */
+        .featured-products {
+            padding: 6rem 5%;
+            background: #fff;
+            position: relative;
+        }
+        
+        .featured-products::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('images/home/product-bg.png');
+            opacity: 0.05;
+        }
+        
+        .featured-products h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #2c3e50;
+            position: relative;
+        }
+        
+        .featured-products h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #007bff, #00bcd4);
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+        
+        .product-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .showcase-card {
+            background: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .showcase-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+        
+        .showcase-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .showcase-card:hover img {
+            transform: scale(1.05);
+        }
+        
+        .showcase-content {
+            padding: 2rem;
+            position: relative;
+        }
+        
+        .showcase-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(0,123,255,0.1));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .showcase-card:hover .showcase-content::before {
+            opacity: 1;
+        }
+        
+        .showcase-content h3 {
+            color: #2c3e50;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+        
+        .showcase-content p {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        /* 数据统计区域 */
+        .stats-section {
+            background: linear-gradient(135deg, #e8f0ff, #f0f5ff, #e6f3ff);
+            color: #2c3e50;
+            padding: 6rem 5%;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(0,123,255,0.1);
+        }
+        
+        .stats-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(45deg, transparent 48%, rgba(0,123,255,0.05) 50%, transparent 52%),
+                linear-gradient(-45deg, transparent 48%, rgba(0,123,255,0.05) 50%, transparent 52%);
+            background-size: 60px 60px;
+            opacity: 0.5;
+            animation: backgroundMove 20s linear infinite;
+        }
+        
+        .stats-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            position: relative;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+            color: #34495e;
+            background: rgba(232, 240, 255, 0.7);
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            display: inline-block;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .stat-item {
+            padding: 2.5rem;
+            background: linear-gradient(135deg, rgba(232, 240, 255, 0.9), rgba(240, 245, 255, 0.9));
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 123, 255, 0.1);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        
+        .stat-item:hover {
+            transform: translateY(-10px);
+            background: linear-gradient(135deg, rgba(232, 240, 255, 1), rgba(240, 245, 255, 1));
+            box-shadow: 0 15px 30px rgba(0, 123, 255, 0.1);
+        }
+        
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            background: linear-gradient(45deg, #007bff, #00bcd4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            font-family: 'Arial', sans-serif;
+            letter-spacing: 1px;
+        }
+        
+        .stat-label {
+            font-size: 1.3rem;
+            color: #34495e;
+            font-weight: 500;
+            letter-spacing: 1px;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        
+        .stat-label::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 2px;
+            background: linear-gradient(90deg, #007bff, #00bcd4);
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+        
+        .stat-item:hover .stat-label::after {
+            width: 60px;
+        }
+        
+        /* 动画效果 */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate {
+            animation: fadeIn 1s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="main-nav">
+            <div class="logo">
+                <img src="images/logo.png" alt="易木纪元视觉工作室">
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="products.html">产品服务</a></li>
+                <li><a href="solutions.html">解决方案</a></li>
+                <li><a href="about.html">关于我们</a></li>
+                <li><a href="news.html">新闻动态</a></li>
+                <li><a href="blog.html">技术博客</a></li>
+                <li><a href="contact.html">联系我们</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- 轮播图部分 -->
+        <section class="slider">
+            <div class="slide active">
+                <img src="images/home/slide1.jpg" alt="机器视觉技术">
+                <div class="slide-content">
+                    <h2>机器视觉技术</h2>
+                    <p>深度学习算法 · 目标检测与分割 · 图像处理与分析</p>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="images/home/slide2.jpg" alt="网络工程">
+                <div class="slide-content">
+                    <h2>网络工程解决方案</h2>
+                    <p>局域网规划 · 网络安全 · 物联网应用</p>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="images/home/slide3.jpg" alt="机器人技术">
+                <div class="slide-content">
+                    <h2>机器人技术</h2>
+                    <p>路径规划 · 运动控制 · 环境感知</p>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="images/home/slide4.jpg" alt="系统集成">
+                <div class="slide-content">
+                    <h2>系统集成服务</h2>
+                    <p>硬件集成 · 软件开发 · 智能运维</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="hero">
+            <h1>易木纪元视觉工作室</h1>
+            <p>专注于计算机视觉技术研发与应用的高新技术工作室，致力于为各行业提供智能化视觉、网络设计、机器人设计解决方案</p>
+        </section>
+
+        <section class="core-tech">
+            <h2>核心技术</h2>
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <h3>机器视觉技术</h3>
+                    <ul>
+                        <li>深度学习算法</li>
+                        <li>目标检测与分割</li>
+                        <li>目标追踪技术</li>
+                        <li>图像处理与分析</li>
+                        <li>多模态融合技术</li>
+                    </ul>
+                </div>
+                <div class="tech-card">
+                    <h3>网络工程</h3>
+                    <ul>
+                        <li>局域网规划与设计</li>
+                        <li>网络架构优化</li>
+                        <li>网络安全方案</li>
+                        <li>网络运维管理</li>
+                        <li>物联网应用开发</li>
+                    </ul>
+                </div>
+                <div class="tech-card">
+                    <h3>机器人技术</h3>
+                    <ul>
+                        <li>路径规划算法</li>
+                        <li>运动控制技术</li>
+                        <li>环境感知系统</li>
+                        <li>人机交互技术</li>
+                        <li>机器人仿真系统</li>
+                    </ul>
+                </div>
+                <div class="tech-card">
+                    <h3>系统集成</h3>
+                    <ul>
+                        <li>硬件系统集成</li>
+                        <li>软件系统开发</li>
+                        <li>数据采集分析</li>
+                        <li>系统优化升级</li>
+                        <li>智能运维平台</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 产品展示区 -->
+        <section class="featured-products">
+            <h2>精选产品</h2>
+            <div class="product-showcase">
+                <div class="showcase-card">
+                    <img src="images/products/product1.jpg" alt="交通车流量智能监测系统">
+                    <div class="showcase-content">
+                        <h3>交通车流量智能监测系统</h3>
+                        <p>基于机器视觉的智能交通流量监测与分析系统</p>
+                    </div>
+                </div>
+                <div class="showcase-card">
+                    <img src="images/products/product2.jpg" alt="多模态智能化光伏监测系统">
+                    <div class="showcase-content">
+                        <h3>多模态智能化光伏监测系统</h3>
+                        <p>光伏电站智能运维与故障诊断系统</p>
+                    </div>
+                </div>
+                <div class="showcase-card">
+                    <img src="images/products/product3.jpg" alt="工业工地安全行为监测系统">
+                    <div class="showcase-content">
+                        <h3>工业工地安全行为监测系统</h3>
+                        <p>基于计算机视觉的工业安全智能监测系统</p>
+                    </div>
+                </div>
+                <div class="showcase-card">
+                    <img src="images/products/product7.jpg" alt="路径规划机器人">
+                    <div class="showcase-content">
+                        <h3>路径规划机器人</h3>
+                        <p>基于机器视觉的智能路径规划机器人系统</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 数据统计区域 -->
+        <section class="stats-section">
+            <h2>我们的成就</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">2000+</div>
+                    <div class="stat-label">服务客户</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100+</div>
+                    <div class="stat-label">成功项目</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">10+</div>
+                    <div class="stat-label">技术专利</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">95%</div>
+                    <div class="stat-label">客户满意度</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="contact-info">
+                <h3>联系我们</h3>
+                <p>电话：153-7556-9586 / 176-2118-9134</p>
+                <p>邮箱：contact@example.com</p>
+                <p>地址：上海市浦东新区沪城环路</p>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2024 易木纪元视觉工作室 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 轮播图脚本
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        
+        function showSlide(n) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            currentSlide = (n + slides.length) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+        
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+        
+        setInterval(nextSlide, 5000);
+
+        // 动画效果
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate');
+                }
+            });
+        });
+
+        document.querySelectorAll('.tech-card, .showcase-card, .stat-item').forEach((el) => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html> 

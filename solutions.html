@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>解决方案 - 易木纪元视觉工作室</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .solutions-section {
+            padding: 4rem 5%;
+        }
+        
+        .solution-category {
+            margin-bottom: 4rem;
+            position: relative;
+            padding: 2rem;
+            border-radius: 15px;
+            background: #fff;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+        
+        .solution-category::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, #28a745, #20c997);
+            border-radius: 15px 0 0 15px;
+        }
+        
+        .solution-category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        
+        .solution-category h2 {
+            color: #2c3e50;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #eee;
+            position: relative;
+        }
+        
+        .solution-category h2::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: #28a745;
+            transition: width 0.3s ease;
+        }
+        
+        .solution-category:hover h2::after {
+            width: 100px;
+        }
+        
+        .solution-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .solution-card {
+            background: #fff;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .solution-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(40,167,69,0.1));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .solution-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+        
+        .solution-card:hover::before {
+            opacity: 1;
+        }
+        
+        .solution-card h3 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        
+        .solution-card h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 30px;
+            height: 2px;
+            background: #28a745;
+            transition: width 0.3s ease;
+        }
+        
+        .solution-card:hover h3::after {
+            width: 50px;
+        }
+        
+        .solution-card p {
+            color: #666;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+        
+        .solution-card .applications {
+            list-style: none;
+            margin-top: 1rem;
+        }
+        
+        .solution-card .applications li {
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+        
+        .solution-card .applications li:hover {
+            transform: translateX(5px);
+        }
+        
+        .solution-card .applications li:before {
+            content: "→";
+            color: #28a745;
+            position: absolute;
+            left: 0;
+            transition: transform 0.3s ease;
+        }
+        
+        .solution-card:hover .applications li:before {
+            transform: translateX(3px);
+        }
+        
+        .category-nav {
+            position: sticky;
+            top: 20px;
+            background: #fff;
+            padding: 1rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+            z-index: 100;
+        }
+        
+        .category-nav ul {
+            display: flex;
+            gap: 1rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        .category-nav li {
+            padding: 0.5rem 1rem;
+            background: #f8f9fa;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .category-nav li:hover,
+        .category-nav li.active {
+            background: #28a745;
+            color: #fff;
+        }
+        
+        .solution-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .solution-card:hover .solution-image {
+            transform: scale(1.05);
+        }
+        
+        .solution-details {
+            display: none;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #eee;
+        }
+        
+        .solution-card:hover .solution-details {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .view-more {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 0.5rem 1rem;
+            background: #28a745;
+            color: #fff;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .view-more:hover {
+            background: #218838;
+            transform: translateX(5px);
+        }
+        
+        .solution-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #eee;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #28a745;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="main-nav">
+            <div class="logo">
+                <img src="images/logo.png" alt="易木纪元视觉工作室">
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="products.html">产品服务</a></li>
+                <li><a href="solutions.html">解决方案</a></li>
+                <li><a href="about.html">关于我们</a></li>
+                <li><a href="news.html">新闻动态</a></li>
+                <li><a href="blog.html">技术博客</a></li>
+                <li><a href="contact.html">联系我们</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="solutions-section">
+            <div class="category-nav">
+                <ul>
+                    <li class="active">全部方案</li>
+                    <li>交通领域</li>
+                    <li>能源领域</li>
+                    <li>工业领域</li>
+                    <li>医疗领域</li>
+                    <li>农业领域</li>
+                    <li>机器人领域</li>
+                    <li>网络领域</li>
+                </ul>
+            </div>
+
+            <div class="solution-category">
+                <h2>交通领域</h2>
+                <div class="solution-grid">
+                    <div class="solution-card">
+                        <img src="images/solutions/traffic1.jpg" alt="交通车流量监测" class="solution-image">
+                        <h3>交通车流量智能监测系统</h3>
+                        <p>基于机器视觉的智能交通流量监测与分析系统</p>
+                        <div class="solution-details">
+                            <p>通过计算机视觉技术，实现对交通流量的实时监测、统计和分析，为交通管理提供数据支持。</p>
+                            <a href="#" class="view-more">了解更多</a>
+                        </div>
+                    </div>
+                    <div class="solution-card">
+                        <img src="images/solutions/traffic2.jpg" alt="智能交通管理" class="solution-image">
+                        <h3>智能交通管理系统</h3>
+                        <p>基于计算机视觉的智能交通管理系统</p>
+                        <div class="solution-details">
+                            <p>实现交通场景的智能监控和管理，提高交通管理效率。</p>
+                            <a href="#" class="view-more">了解更多</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="solution-category">
+                <h2>能源领域</h2>
+                <div class="solution-grid">
+                    <div class="solution-card">
+                        <img src="images/solutions/energy1.jpg" alt="光伏监测" class="solution-image">
+                        <h3>多模态智能化光伏监测系统</h3>
+                        <p>光伏电站智能运维与故障诊断系统</p>
+                        <div class="solution-details">
+                            <p>结合可见光、红外等多种模态数据，实现对光伏电站的全面监测和智能运维，提高发电效率。</p>
+                            <a href="#" class="view-more">了解更多</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="solution-category">
+                <h2>工业领域</h2>
+                <div class="solution-grid">
+                    <div class="solution-card">
+                        <img src="images/solutions/industry1.jpg" alt="工业安全监测" class="solution-image">
+                        <h3>工业工地安全行为监测系统</h3>
+                        <p>基于计算机视觉的工业安全智能监测系统</p>
+                        <div class="solution-details">
+                            <p>通过计算机视觉技术，实现对工业工地人员安全行为的智能监测，预防安全事故发生。</p>
+                            <a href="#" class="view-more">了解更多</a>
+                        </div>
+                    </div>
+                    <div class="solution-card">
+                        <img src="images/solutions/industry2.jpg" alt="PCB检测" class="solution-image">
+                        <h3>PCB板缺陷检测</h3>
+                        <p>为电子制造业提供智能化的PCB板缺陷检测解决方案</p>
+                        <div class="solution-details">
+                            <p>采用高精度视觉检测技术，实现PCB板缺陷的自动识别和分类。</p>
+                            <a href="#" class="view-more">了解更多</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="solution-category">
+                <h2>医疗领域</h2>
+                <div class="solution-grid">
+                    <div class="solution-card">
+                        <img src="images/solutions/medical1.jpg" alt="医学影像" class="solution-image">
+                        <h3>医学影像智能诊断</h3>
+                        <p>基于深度学习的医学影像智能诊断系统</p>
+                        <div class="solution-details">
+                            <p>利用深度学习技术分析医学影像，辅助医生进行疾病诊断。</p>
+                            <a href="#" class="view-more">了解更多</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="solution-category">
+                <h2>农业领域</h2>
+                <div class="solution-grid">
+                    <div class="solution-card">
+                        <img src="images/solutions/agriculture1.jpg" alt="农作物监测" class="solution-image">
+                        <h3>农作物智能监测</h3>
+                        <p>基于计算机视觉的农作物生长监测系统</p>
+                        <div class="solution-details">
+                            <p>通过智能监测系统，实现农作物生长状况的实时监控和分析。</p>
+                            <a href="#" class="view-more">了解更多</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="solution-category">
+                <h2>机器人领域</h2>
+                <div class="solution-grid">
+                    <div class="solution-card">
+                        <img src="images/solutions/robot1.jpg" alt="仓储机器人" class="solution-image">
+                        <h3>智能仓储机器人系统</h3>
+                        <p>基于机器视觉的智能仓储解决方案</p>
+                        <div class="solution-details">
+                            <p>结合机器视觉和路径规划技术，实现仓储机器人的智能导航、货物识别和自动搬运，提高仓储效率。</p>
+                            <a href="#" class="view-more">了解更多</a>
+                        </div>
+                    </div>
+                    <div class="solution-card">
+                        <img src="images/solutions/robot2.jpg" alt="工业机器人" class="solution-image">
+                        <h3>工业机器人视觉系统</h3>
+                        <p>工业机器人视觉引导解决方案</p>
+                        <div class="solution-details">
+                            <p>为工业机器人提供视觉引导、工件识别、质量检测等功能，实现智能化生产。</p>
+                            <a href="#" class="view-more">了解更多</a>
+                        </div>
+                    </div>
+                    <div class="solution-card">
+                        <img src="images/solutions/robot3.jpg" alt="服务机器人" class="solution-image">
+                        <h3>服务机器人解决方案</h3>
+                        <p>智能服务机器人系统</p>
+                        <div class="solution-details">
+                            <p>为服务机器人提供环境感知、路径规划、人机交互等功能，适用于商场、酒店、医院等场景。</p>
+                            <a href="#" class="view-more">了解更多</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="solution-category">
+                <h2>网络领域</h2>
+                <div class="solution-grid">
+                    <div class="solution-card">
+                        <img src="images/solutions/network1.jpg" alt="工业园区网络" class="solution-image">
+                        <h3>工业园区网络规划</h3>
+                        <p>工业园区智能化网络解决方案</p>
+                        <div class="solution-details">
+                            <p>为工业园区提供完整的网络规划、部署和运维解决方案，实现园区网络智能化管理。</p>
+                            <a href="#" class="view-more">了解更多</a>
+                        </div>
+                    </div>
+                    <div class="solution-card">
+                        <img src="images/solutions/network2.jpg" alt="校园网络" class="solution-image">
+                        <h3>校园网络规划</h3>
+                        <p>智慧校园网络解决方案</p>
+                        <div class="solution-details">
+                            <p>为教育机构提供专业的校园网络规划方案，支持教学、科研、管理等多场景应用。</p>
+                            <a href="#" class="view-more">了解更多</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="contact-info">
+                <h3>联系我们</h3>
+                <p>电话：153-7556-9586 / 176-2118-9134</p>
+                <p>邮箱：contact@example.com</p>
+                <p>地址：上海市浦东新区沪城环路</p>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2024 易木纪元视觉工作室 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 分类导航
+        const categoryItems = document.querySelectorAll('.category-nav li');
+        const solutionCategories = document.querySelectorAll('.solution-category');
+        
+        categoryItems.forEach(item => {
+            item.addEventListener('click', () => {
+                // 更新导航状态
+                categoryItems.forEach(i => i.classList.remove('active'));
+                item.classList.add('active');
+                
+                // 显示/隐藏对应分类
+                const category = item.textContent.trim();
+                solutionCategories.forEach(cat => {
+                    if (category === '全部方案' || cat.querySelector('h2').textContent.includes(category)) {
+                        cat.style.display = 'block';
+                    } else {
+                        cat.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // 解决方案卡片动画
+        const solutionCards = document.querySelectorAll('.solution-card');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+        
+        solutionCards.forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'all 0.5s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html> 

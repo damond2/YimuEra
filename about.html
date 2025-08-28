@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>关于我们 - 易木纪元视觉工作室</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .about-section {
+            padding: 4rem 5%;
+        }
+        
+        .about-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .company-intro {
+            margin-bottom: 4rem;
+        }
+        
+        .company-intro h2 {
+            color: #2c3e50;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .company-intro p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+        
+        .advantages {
+            margin-bottom: 4rem;
+        }
+        
+        .advantages h2 {
+            color: #2c3e50;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .advantage-card {
+            background: #fff;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .advantage-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .advantage-card h3 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+        
+        .advantage-card p {
+            color: #666;
+        }
+        
+        .team {
+            margin-bottom: 4rem;
+        }
+        
+        .team h2 {
+            color: #2c3e50;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+        
+        .team-member {
+            text-align: center;
+        }
+        
+        .team-member img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin-bottom: 1rem;
+            object-fit: cover;
+        }
+        
+        .team-member h3 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+        
+        .team-member p {
+            color: #666;
+        }
+        
+        .history {
+            margin-bottom: 4rem;
+        }
+        
+        .history h2 {
+            color: #2c3e50;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            background-color: #eee;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -1px;
+        }
+        
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: #fff;
+            border: 4px solid #007bff;
+            border-radius: 50%;
+            top: 15px;
+            right: -10px;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-item:nth-child(even)::after {
+            left: -10px;
+        }
+        
+        .timeline-content {
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .timeline-content h3 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+        
+        .timeline-content p {
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="main-nav">
+            <div class="logo">
+                <img src="images/logo.png" alt="易木纪元视觉工作室">
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="products.html">产品服务</a></li>
+                <li><a href="solutions.html">解决方案</a></li>
+                <li><a href="about.html">关于我们</a></li>
+                <li><a href="news.html">新闻动态</a></li>
+                <li><a href="blog.html">技术博客</a></li>
+                <li><a href="contact.html">联系我们</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="about-section">
+            <div class="about-content">
+                <div class="company-intro">
+                    <h2>公司简介</h2>
+                    <p>易木纪元视觉工作室是一家专注于计算机视觉技术研发与应用的高新技术企业。我们致力于将先进的计算机视觉技术应用于工业检测、医疗健康、智慧交通、农业科技等多个领域，为客户提供智能化、高效率的视觉解决方案。</p>
+                    <p>公司拥有一支由计算机视觉专家、算法工程师、软件工程师组成的专业团队，在深度学习、图像处理、模式识别等领域具有丰富的研发经验和技术积累。</p>
+                </div>
+
+                <div class="advantages">
+                    <h2>技术优势</h2>
+                    <div class="advantages-grid">
+                        <div class="advantage-card">
+                            <h3>核心技术</h3>
+                            <p>拥有自主知识产权的计算机视觉算法和深度学习模型，在目标检测、图像分割、目标追踪等领域处于行业领先水平。</p>
+                        </div>
+                        <div class="advantage-card">
+                            <h3>研发能力</h3>
+                            <p>具备强大的研发团队和创新能力，能够快速响应市场需求，为客户提供定制化的解决方案。</p>
+                        </div>
+                        <div class="advantage-card">
+                            <h3>行业经验</h3>
+                            <p>在多个行业领域拥有丰富的项目经验，能够深入理解客户需求，提供最适合的解决方案。</p>
+                        </div>
+                        <div class="advantage-card">
+                            <h3>服务支持</h3>
+                            <p>提供全方位的技术支持和售后服务，确保系统的稳定运行和持续优化。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="team">
+                    <h2>核心团队</h2>
+                    <div class="team-grid">
+                        <div class="team-member">
+                            <img src="images/team/team1.jpg" alt="团队成员1">
+                            <h3>张三</h3>
+                            <p>技术总监</p>
+                        </div>
+                        <div class="team-member">
+                            <img src="images/team/team2.jpg" alt="团队成员2">
+                            <h3>李四</h3>
+                            <p>研发经理</p>
+                        </div>
+                        <div class="team-member">
+                            <img src="images/team/team3.jpg" alt="团队成员3">
+                            <h3>王五</h3>
+                            <p>产品经理</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="history">
+                    <h2>发展历程</h2>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-content">
+                                <h3>2024年</h3>
+                                <p>成立易木纪元视觉工作室，开始专注于计算机视觉技术研发</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-content">
+                                <h3>2024年3月</h3>
+                                <p>成功研发多个行业解决方案，服务客户超过50家</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-content">
+                                <h3>2024年6月</h3>
+                                <p>获得多项技术专利，建立完整的研发体系</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="contact-info">
+                <h3>联系我们</h3>
+                <p>电话：153-7556-9586 / 176-2118-9134</p>
+                <p>邮箱：contact@example.com</p>
+                <p>地址：上海市浦东新区沪城环路</p>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2024 易木纪元视觉工作室 版权所有</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html> 

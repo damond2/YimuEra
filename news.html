@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新闻动态 - 易木纪元视觉工作室</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .news-section {
+            padding: 4rem 5%;
+        }
+        
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .news-card {
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .news-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .news-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .news-content {
+            padding: 1.5rem;
+        }
+        
+        .news-date {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .news-title {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+        
+        .news-excerpt {
+            color: #666;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+        
+        .read-more {
+            display: inline-block;
+            color: #007bff;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .read-more:hover {
+            text-decoration: underline;
+        }
+        
+        .news-categories {
+            margin-bottom: 2rem;
+        }
+        
+        .category-list {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .category-item {
+            padding: 0.5rem 1rem;
+            background: #f8f9fa;
+            border-radius: 20px;
+            color: #666;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .category-item:hover,
+        .category-item.active {
+            background: #007bff;
+            color: #fff;
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 3rem;
+        }
+        
+        .page-item {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff;
+            border-radius: 50%;
+            color: #666;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .page-item:hover,
+        .page-item.active {
+            background: #007bff;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="main-nav">
+            <div class="logo">
+                <img src="images/logo.png" alt="易木纪元视觉工作室">
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="products.html">产品服务</a></li>
+                <li><a href="solutions.html">解决方案</a></li>
+                <li><a href="about.html">关于我们</a></li>
+                <li><a href="news.html">新闻动态</a></li>
+                <li><a href="contact.html">联系我们</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="news-section">
+            <h1>新闻动态</h1>
+            
+            <div class="news-categories">
+                <div class="category-list">
+                    <div class="category-item active">全部</div>
+                    <div class="category-item">公司新闻</div>
+                    <div class="category-item">技术动态</div>
+                    <div class="category-item">行业资讯</div>
+                    <div class="category-item">产品更新</div>
+                </div>
+            </div>
+
+            <div class="news-grid">
+                <div class="news-card">
+                    <img src="images/news/news1.jpg" alt="新闻1">
+                    <div class="news-content">
+                        <span class="date">2024-03-20</span>
+                        <h3>易木纪元视觉工作室发布新一代工业检测系统</h3>
+                        <p>基于深度学习的工业检测系统，准确率达到99.9%...</p>
+                        <a href="#" class="read-more">阅读更多</a>
+                    </div>
+                </div>
+                <div class="news-card">
+                    <img src="images/news/news2.jpg" alt="新闻2">
+                    <div class="news-content">
+                        <span class="date">2024-03-15</span>
+                        <h3>我司与某大型医院达成战略合作</h3>
+                        <p>共同推进医疗影像AI诊断技术发展...</p>
+                        <a href="#" class="read-more">阅读更多</a>
+                    </div>
+                </div>
+                <div class="news-card">
+                    <img src="images/news/news3.jpg" alt="新闻3">
+                    <div class="news-content">
+                        <span class="date">2024-03-10</span>
+                        <h3>易木纪元视觉工作室参加2024人工智能展览会</h3>
+                        <p>展示最新研发的计算机视觉技术成果...</p>
+                        <a href="#" class="read-more">阅读更多</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pagination">
+                <div class="page-item active">1</div>
+                <div class="page-item">2</div>
+                <div class="page-item">3</div>
+                <div class="page-item">4</div>
+                <div class="page-item">5</div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="contact-info">
+                <h3>联系我们</h3>
+                <p>电话：153-7556-9586 / 176-2118-9134</p>
+                <p>邮箱：contact@example.com</p>
+                <p>地址：上海市浦东新区沪城环路</p>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2024 易木纪元视觉工作室 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 分类切换
+        const categoryItems = document.querySelectorAll('.category-item');
+        categoryItems.forEach(item => {
+            item.addEventListener('click', () => {
+                categoryItems.forEach(i => i.classList.remove('active'));
+                item.classList.add('active');
+            });
+        });
+
+        // 分页切换
+        const pageItems = document.querySelectorAll('.page-item');
+        pageItems.forEach(item => {
+            item.addEventListener('click', () => {
+                pageItems.forEach(i => i.classList.remove('active'));
+                item.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html> 

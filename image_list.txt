@@ -1,0 +1,68 @@
+# 易木纪元视觉工作室网站图片清单
+
+## 首页图片
+1. 轮播图
+   - images/home/slide1.jpg - 机器视觉技术展示
+   - images/home/slide2.jpg - 网络工程展示
+   - images/home/slide3.jpg - 机器人技术展示
+   - images/home/slide4.jpg - 系统集成展示
+
+2. 背景图片
+   - images/home/pattern.png - 首页背景图案
+   - images/home/tech-bg.png - 核心技术背景
+   - images/home/product-bg.png - 产品展示背景
+   - images/home/stats-bg.png - 成就统计背景
+
+3. 产品展示
+   - images/home/product1.jpg - 工业缺陷检测系统
+   - images/home/product2.jpg - 交通车流量智能监测系统
+   - images/home/product3.jpg - 路径规划机器人
+
+## 产品服务页面图片
+1. 交通领域解决方案
+   - images/products/traffic1.jpg - 交通车流量智能监测系统
+   - images/products/traffic2.jpg - 交通态势分析系统
+
+2. 能源领域解决方案
+   - images/products/energy1.jpg - 光伏电站智能运维系统
+   - images/products/energy2.jpg - 设备状态监测系统
+
+3. 工业领域解决方案
+   - images/products/industry1.jpg - 工业缺陷检测系统
+   - images/products/industry2.jpg - 工业工地安全行为监测系统
+
+4. 机器人领域解决方案
+   - images/products/robot1.jpg - 路径规划机器人
+   - images/products/robot2.jpg - 机器人仿真程序
+
+5. 网络领域解决方案
+   - images/products/network1.jpg - 工业园区网络规划系统
+   - images/products/network2.jpg - 校园网络规划系统
+
+## 解决方案页面图片
+1. 交通领域
+   - images/solutions/traffic1.jpg - 交通车流量智能监测
+   - images/solutions/traffic2.jpg - 交通态势分析系统
+
+2. 能源领域
+   - images/solutions/energy1.jpg - 光伏电站智能运维
+   - images/solutions/energy2.jpg - 设备状态监测系统
+
+3. 工业领域
+   - images/solutions/industry1.jpg - 工业缺陷检测
+   - images/solutions/industry2.jpg - 安全行为监测
+
+4. 机器人领域
+   - images/solutions/robot1.jpg - 路径规划机器人
+   - images/solutions/robot2.jpg - 机器人仿真系统
+
+5. 网络领域
+   - images/solutions/network1.jpg - 工业园区网络规划
+   - images/solutions/network2.jpg - 校园网络规划
+
+## 其他图片
+1. 通用图片
+   - images/logo.png - 网站logo
+   - images/favicon.ico - 网站图标
+   - images/about/team.jpg - 团队照片
+   - images/contact/map.jpg - 联系地址地图 
